@@ -1,0 +1,31 @@
+/* v69.1 SCREEN FIT: every phone, tablet and monitor; no text over buttons */
+#hint{width:max-content;max-width:92vw;white-space:normal;text-align:center;line-height:1.3}
+#hint.long{font-size:.72rem!important}
+html.bigtext #hint.long{font-size:.8rem!important}
+#banner{left:15vw;right:15vw}
+#banner.mini{top:var(--strip,86px)}
+#banner h2{font-size:clamp(1.3rem,min(9vh,5.4vw),3.4rem);letter-spacing:2px;line-height:1.05}
+#banner p{letter-spacing:1px}
+body:has(#pauseScreen:not(.hidden)) #hint,body:has(#completeScreen:not(.hidden)) #hint,body:has(#overScreen:not(.hidden)) #hint,body:has(#cardScreen:not(.hidden)) #hint{visibility:hidden}
+body:has(#pauseScreen:not(.hidden)) #banner,body:has(#completeScreen:not(.hidden)) #banner,body:has(#overScreen:not(.hidden)) #banner{visibility:hidden}
+body:has(#foodBox:not(.hidden)) #winTip,body:has(#roomPanel:not(.hidden)) #winTip{display:none}
+#levelGrid .lcard h3{margin-top:calc(.8rem + 14px)}
+#levelGrid .tag{max-width:calc(100% - 18px)}
+html.bigtext .lcard p{font-size:clamp(.58rem,2.6vh,.8rem)!important}
+html.bigtext .lcard.soon p{font-size:.7rem!important}
+html.bigtext .kmm p{font-size:clamp(.56rem,2.6vh,.72rem)!important}
+html.bigtext .shopRow p{font-size:clamp(.8rem,3.4vh,1rem)!important}
+#kmTabs,#survTabs,#dexTabs,#setTabs,#msTabs,#lvTabs{flex-wrap:wrap;justify-content:center;max-width:98vw}
+@media (max-width:760px){#kmTabs button{font-size:.78rem;padding:2px 6px}#survTabs button{padding:3px 8px;font-size:.8rem}}
+@media (max-height:340px){#banner{top:40%}#kmMiles .kmm p{display:none}#survTabs{margin:0 0 3px}#survScreen>*{zoom:.86}}
+.agrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,96px),1fr))}.acard{min-width:0}
+html{font-size:clamp(16px,min(1.25vw,2.2vh),24px)}
+body:has(#foodBox:not(.hidden)) #banner{visibility:hidden}
+.panel,#storyBox .panel{max-width:min(35rem,92vw)}
+#foodBox .fbx{max-width:min(32.5rem,92vw)}
+#heroGrid{width:min(61rem,97vw)}
+.hcard canvas{height:min(25vh,7.5rem)}
+#setPanel{width:min(51rem,96vw)}
+#levelGrid{width:min(56rem,96vw)!important}
+@media (min-width:1200px) and (min-height:700px){#hudLeft,#hudCenter{zoom:1.25}}
+@media (min-width:1700px) and (min-height:950px){#hudLeft,#hudCenter{zoom:1.5}}

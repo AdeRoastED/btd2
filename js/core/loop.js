@@ -20,6 +20,7 @@ const Perf = { sum: 0, n: 0, warm: 0, work: 0, slow: 0, good: 0, lastDown: 0, up
    player makes in Settings (High-quality graphics / Fast mode) clears them and is never overridden. */
 function qPush(k) { (Cfg.autoSteps = Cfg.autoSteps || []).push({ k, v: Cfg[k] }); }
 function qDown(hard) { const cap = Cfg.dprCap || 2; Perf.lastDown = performance.now();
+  if (window.R3D && R3D.active() && (hard || cap <= 1.5)) { R3D.off(); store.set('btd_3dslow', Date.now()); hintMsg('⚡ 3D is too heavy for this device: back to the classic view'); return; }
   if (hard && cap > 1) { qPush('dprCap'); qPush('lite'); Cfg.dprCap = 1; Cfg.lite = true; G.lite = true; saveCfg(); resize(); hintMsg('⚡ Fast mode: lighter graphics for your phone (Settings to change)'); return; }
   if (cap > 1.5) { qPush('dprCap'); Cfg.dprCap = 1.5; saveCfg(); resize(); hintMsg('⚙️ Smooth mode: lowered resolution a little for your phone'); }
   else if (!G.lite) { qPush('lite'); G.lite = true; Cfg.lite = true; saveCfg(); hintMsg('⚙️ Smooth mode: fewer particles'); }

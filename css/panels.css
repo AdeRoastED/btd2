@@ -1,0 +1,39 @@
+#newZ.hidden{display:none!important}#newZ .nzBox{max-width:min(60rem,98vw);max-height:96vh;overflow:auto;text-align:center}
+#newZ .nzH{display:flex;align-items:center;justify-content:center;gap:.5rem;background:url(../sprites/ui/nl_banner.webp) center/100% 100% no-repeat;padding:clamp(8px,3vh,20px) 2.4rem;margin:0 auto 6px;max-width:32rem;white-space:nowrap}
+#newZ .nzH img{height:clamp(22px,6vh,40px)}#newZ .nzH span{font:clamp(1.1rem,5.5vh,2rem) 'Bebas Neue',Impact,sans-serif;color:#ffe46a;letter-spacing:.06em;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+#newZ .nzRow{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(4px,1.4vw,12px)}#newZ .nzc{width:clamp(88px,15vw,150px)}
+#newZ .nzf{position:relative;width:clamp(62px,17vh,104px);aspect-ratio:1;margin:0 auto}#newZ .nzfr{position:absolute;inset:0;width:100%;height:100%}
+#newZ .nzf canvas{position:absolute;left:14%;top:14%;width:72%;height:72%;object-fit:contain;background:#22301c}
+#newZ .nzb{position:absolute;right:-8%;top:-8%;width:30%}
+#newZ h4{font:clamp(.85rem,4vh,1.15rem) 'Bebas Neue',Impact,sans-serif;color:#fff;margin:3px 0 2px;letter-spacing:.04em;text-shadow:1px 1px 0 #000}
+#newZ .nzp{background:url(../sprites/ui/nl_paper.webp) center/100% 100% no-repeat;padding:clamp(5px,1.8vh,12px) 10px clamp(5px,1.8vh,12px) 12px;color:#2a1405;font:600 clamp(.58rem,2.7vh,.75rem)/1.25 Barlow,sans-serif}#newZ .nzp i{font-style:normal}
+#newZ .btns{margin-top:6px}@media (max-height:460px){#newZ .nzf{width:clamp(54px,14vh,80px)}#newZ h4{margin:1px 0}#newZ .nzp{font-size:.56rem;padding:4px 8px 4px 10px}#newZ .nzH{padding:6px 2rem}#newZ .btns .btn{padding:6px 18px!important;font-size:.9rem!important}}
+/* v69.7 UI + accessibility: no menu text below 10px on small phones (bigger sizes unchanged), and bigger invisible touch areas around small tabs/toggles (nothing moves) */
+.tro .rw{font-size:max(10px,.55rem)}
+.sgrid div{font-size:max(10px,clamp(.42rem,2vh,.55rem))}
+#levelGrid .lcard p{font-size:max(10px,clamp(.48rem,2.2vh,.66rem))}
+#levelGrid .tag{font-size:max(10px,clamp(.6rem,2.8vh,.8rem))!important}
+#levelGrid .lcard.soon p{font-size:max(10px,.62rem)!important}
+.msGo{font-size:max(10px,.62rem)!important}
+.kmm i{font-size:max(10px,.52rem)}
+.kmm p{font-size:max(10px,clamp(.48rem,2.2vh,.6rem))}
+.acard{font-size:max(10px,.6rem)}
+.acard h4{font-size:max(10px,.64rem)}
+.acard button{font-size:max(10px,.6rem)!important}
+.hcard .role{font-size:max(10px,.55rem)}
+.hcard .tr{font-size:max(10px,.58rem)}
+.hcard .tr2{font-size:max(10px,.5rem)}
+.hcard .ab{font-size:max(10px,.56rem)}
+#diffRow span{font-size:max(10px,.62rem)}
+.btr{font-size:max(10px,.6rem)}
+#kmTabs button small{font-size:max(10px,.55rem)}
+#compRow .cb.cat small{font-size:max(10px,.62rem)}
+#heroScreen .sub{font-size:max(10px,clamp(.55rem,2.6vh,.8rem))}
+.msr small{font-size:max(10px,.52rem)}
+#survInfo .sgrid div{font-size:max(10px,clamp(.55rem,2.6vh,.72rem))!important}
+#levelGrid .lcard.bcard p{font-size:max(10px,.58rem)!important}
+html.bigtext .kmm p{font-size:max(10px,clamp(.56rem,2.6vh,.72rem))!important}
+.hcard .tap{font-size:max(10px,.5rem)}
+.acard .ah{flex-wrap:wrap}
+:is(#setTabs button,#survTabs button,#kmTabs button,#diffRow .df,#compRow .cb,.svSub button,#zoomBtns button,#langBtns button,.msGo,.btr){position:relative}
+:is(#setTabs button,#survTabs button,#kmTabs button,#diffRow .df,#compRow .cb,.svSub button,#zoomBtns button,#langBtns button,.msGo,.btr)::after{content:'';position:absolute;inset:-7px -3px}

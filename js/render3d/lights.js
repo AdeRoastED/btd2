@@ -1,14 +1,15 @@
 /* The 2D light list (collectLights) turned into real lights: a fixed pool of point lights, the torch as a spotlight, the moon. */
 import { AmbientLight, DirectionalLight, PointLight, SpotLight, Group, Color } from '../../vendor/three/three.min.js';
 import { HS, focus, withWindow } from './view.js';
+import { quality } from './quality.js';
 
-const POOL = 14; // constant on purpose: changing the number of lights makes Three.js rebuild every shader
+const POOL = 14; // how many are used depends on the quality level only: a different number makes Three.js rebuild every shader
 export const lights = new Group();
 const ambient = new AmbientLight('#aab0d8', 1), moon = new DirectionalLight('#9fb0ff', 1), torch = new SpotLight('#fff0d0', 0, 620, 0.5, 0.55, 0);
 const pool = Array.from({ length: POOL }, () => new PointLight('#fff', 0, 200, 0)); lights.add(ambient, moon, moon.target, torch, torch.target, ...pool);
-moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); moon.shadow.bias = -0.0008; moon.shadow.normalBias = 1.5; moon.shadow.radius = 2;
+moon.shadow.bias = -0.0008; moon.shadow.normalBias = 1.5; moon.shadow.radius = 2;
 Object.assign(moon.shadow.camera, { left: -900, right: 900, top: 800, bottom: -800, near: 10, far: 2600 });
-torch.castShadow = true; torch.shadow.mapSize.set(1024, 1024); torch.shadow.camera.near = 12; torch.shadow.bias = -0.002; torch.shadow.normalBias = 1;
+torch.shadow.camera.near = 12; torch.shadow.bias = -0.002; torch.shadow.normalBias = 1;
 
 const colours = new Map(), white = [1, 0.94, 0.84, 0];
 function tint(css) { // 'rgba(255,110,30,0.28)' or '#rrggbbaa' -> [r, g, b, strength]
@@ -17,7 +18,12 @@ function tint(css) { // 'rgba(255,110,30,0.28)' or '#rrggbbaa' -> [r, g, b, stre
   if (colours.size > 300) colours.clear(); colours.set(css, q); return q;
 }
 
+let level = '';
+function shadows(l, size) { l.castShadow = size > 0; l.shadow.map?.dispose(); l.shadow.map = null; if (size) l.shadow.mapSize.set(size, size); }
+function applyQuality() { level = quality.name; pool.forEach((p, i) => { p.visible = i < quality.lights; }); shadows(moon, quality.moon); shadows(torch, quality.torch); }
+
 export function updateLights(x0, x1) {
+  if (level !== quality.name) applyQuality();
   const L = G.L, all = withWindow(x0, x1, collectLights), cone = all.find(l => l.cone);
   const bolt = G.bolt > 0 && Cfg.flashes !== false ? G.bolt / 26 : 0, dark = G.blackout ? 0.96 : G.flickT > 0 ? Math.max(L.dark, 0.9) : L.dark;
   // the 2D mask is black at this opacity: the same darkness as light (PI = texture colours unchanged)

@@ -20,19 +20,21 @@ const Perf = { sum: 0, n: 0, warm: 0, work: 0, slow: 0, good: 0, lastDown: 0, up
    player makes in Settings (High-quality graphics / Fast mode) clears them and is never overridden. */
 function qPush(k) { (Cfg.autoSteps = Cfg.autoSteps || []).push({ k, v: Cfg[k] }); }
 function qDown(hard) { const cap = Cfg.dprCap || 2; Perf.lastDown = performance.now();
-  if (window.R3D && R3D.active() && (hard || cap <= 1.5)) { R3D.off(); store.set('btd_3dslow', Date.now()); hintMsg('⚡ 3D is too heavy for this device: back to the classic view'); return; }
+  if (window.R3D && R3D.active()) { // the 3D view has its own quality levels (render3d/quality.js); below the lowest one comes 2D
+    if (R3D.lower(hard)) { Perf.warm = -60; return; }
+    R3D.off(); store.set('btd_3dslow', Date.now()); hintMsg('⚡ 3D is too heavy for this device: back to the classic view'); return; }
   if (hard && cap > 1) { qPush('dprCap'); qPush('lite'); Cfg.dprCap = 1; Cfg.lite = true; G.lite = true; saveCfg(); resize(); hintMsg('⚡ Fast mode: lighter graphics for your phone (Settings to change)'); return; }
   if (cap > 1.5) { qPush('dprCap'); Cfg.dprCap = 1.5; saveCfg(); resize(); hintMsg('⚙️ Smooth mode: lowered resolution a little for your phone'); }
   else if (!G.lite) { qPush('lite'); G.lite = true; Cfg.lite = true; saveCfg(); hintMsg('⚙️ Smooth mode: fewer particles'); }
   else if (cap > 1) { qPush('dprCap'); Cfg.dprCap = 1; saveCfg(); resize(); }
   else if (Cfg.hq) { qPush('hq'); Cfg.hq = false; saveCfg(); resize(); hintMsg('⚡ Fast mode: high-quality graphics off (Settings to turn back on)'); } }
-function qUp() { const st = (Cfg.autoSteps || []).pop(); if (!st) return; Cfg[st.k] = st.v; if (st.k === 'lite') G.lite = !!st.v; saveCfg(); resize(); hintMsg('✨ Graphics back up: your phone has room'); }
+function qUp() { if (window.R3D && R3D.active()) { if (R3D.raise()) Perf.warm = -60; return; } const st = (Cfg.autoSteps || []).pop(); if (!st) return; Cfg[st.k] = st.v; if (st.k === 'lite') G.lite = !!st.v; saveCfg(); resize(); hintMsg('✨ Graphics back up: your phone has room'); }
 function perfWatch(dt) {
   if ((G.state !== 'play' && G.state !== 'menu') || document.hidden) { Perf.sum = Perf.n = Perf.work = 0; Perf.warm = 0; return; }
   if (++Perf.warm < 30) return; Perf.sum += dt; Perf.n++;
   if (Perf.n >= 150 || (Perf.n >= 20 && Perf.sum > 3000)) { const avg = Perf.sum / Perf.n, work = Perf.work / Perf.n; Perf.sum = Perf.n = Perf.work = 0;
     if (avg > 21.5) { Perf.good = 0; if (++Perf.slow >= (avg > 33 ? 1 : 2)) { Perf.slow = 0; if (Perf.lastUp && performance.now() - Perf.lastUp < 30000) Perf.upNeed = Math.min(12, Perf.upNeed * 2); qDown(avg > 33); } }
-    else { Perf.slow = 0; if (avg < 18 && work < 7 && (Cfg.autoSteps || []).length && performance.now() - Perf.lastDown > 20000) { if (++Perf.good >= Perf.upNeed) { Perf.good = 0; Perf.lastUp = performance.now(); qUp(); } } else Perf.good = 0; } }
+    else { Perf.slow = 0; if (avg < 18 && work < 7 && (window.R3D && R3D.active() ? R3D.canRaise() : (Cfg.autoSteps || []).length) && performance.now() - Perf.lastDown > 20000) { if (++Perf.good >= Perf.upNeed) { Perf.good = 0; Perf.lastUp = performance.now(); qUp(); } } else Perf.good = 0; } }
 }
 let wakeLock = null;
 async function keepAwake(on) { try { if (on && !wakeLock && 'wakeLock' in navigator && !document.hidden) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } else if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; } } catch (e) { wakeLock = null; } }

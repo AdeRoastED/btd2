@@ -3,6 +3,7 @@
 import { Mesh, MeshDepthMaterial, BufferGeometry, BufferAttribute, MeshLambertMaterial, CanvasTexture, SRGBColorSpace, LinearFilter, DynamicDrawUsage } from '../../vendor/three/three.min.js';
 import { HS, withWindow } from './view.js';
 import { hasModel } from './props.js';
+import { quality } from './quality.js';
 
 const MAX = 600, W = 2048, GAP = 2;
 const cv = document.createElement('canvas'); cv.width = W; cv.height = 1024; const c = cv.getContext('2d');
@@ -34,7 +35,7 @@ export function updateSprites(x0, x1) {
   const list = withWindow(x0, x1, () => { const l = collectSprites(); extras(l); return l; }).filter(s => !(s.o && hasModel(s.o)) && s.x + (s.w || 130) / 2 > x0 && s.x - (s.w || 130) / 2 < x1);
   list.sort((a, b) => a.k - b.k); if (list.length > MAX) list.length = MAX;
   // resolution: as sharp as the screen, lower only when a big crowd would not fit
-  let k = Math.min(2, DPR * SCALE), H = 0;
+  let k = Math.min(quality.sprite, DPR * SCALE), H = 0;
   const pack = () => { let x = 0, y = 0, row = 0; for (const s of list) { const w = Math.min(W - GAP, Math.ceil((s.w || 130) * k)), h = Math.ceil(((s.h || 130) + (s.b || 16)) * k); if (x + w + GAP > W) { x = 0; y += row + GAP; row = 0; } s.px = x; s.py = y; s.pw = w; s.ph = h; x += w + GAP; row = Math.max(row, h); } return y + row; };
   while ((H = pack()) > 2048 && k > 0.3) k *= 0.85;
   if (H > cv.height) { cv.height = 2048; map.dispose(); }

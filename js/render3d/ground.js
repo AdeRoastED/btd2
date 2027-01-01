@@ -2,6 +2,7 @@
    marks (blood, oil, traps: lit by the scene) and signals (attack areas, aim line: always bright). */
 import { Mesh, PlaneGeometry, MeshLambertMaterial, MeshBasicMaterial, CanvasTexture, SRGBColorSpace, LinearFilter, Group } from '../../vendor/three/three.min.js';
 import { withWindow } from './view.js';
+import { quality } from './quality.js';
 
 const flat = new PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
 export const ground = new Group();
@@ -22,8 +23,8 @@ const marks = layer(-10, map => floorMat({ map, transparent: true }));
 const signals = layer(-9, map => new MeshBasicMaterial({ map, transparent: true, depthWrite: false }));
 
 function paint(l, x0, x1, y0, y1, fn) {
-  const k = Math.min(DPR * SCALE, 1.25), w = Math.ceil((x1 - x0) * k / 64) * 64, h = Math.ceil((y1 - y0) * k);
-  if (l.cv.width < w || l.cv.height !== h) { l.cv.width = w; l.cv.height = h; l.map.dispose(); }
+  const k = Math.min(DPR * SCALE, quality.layer), w = Math.ceil((x1 - x0) * k / 64) * 64, h = Math.ceil((y1 - y0) * k);
+  if (l.cv.width < w || l.cv.width > w * 1.3 || l.cv.height !== h) { l.cv.width = w; l.cv.height = h; l.map.dispose(); }
   const c = l.c; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, l.cv.width, h); c.setTransform(k, 0, 0, k, -x0 * k, -y0 * k);
   withCtx(c, () => { c.save(); try { withWindow(x0, x1, fn); } finally { c.restore(); } });
   place(l.m, x0, y0, l.cv.width / k, h / k); l.map.needsUpdate = true;
